@@ -124,5 +124,10 @@ services:
 ```
 - You'll also notice that since our middleware is what handles and pulling strings from the DB, it needs our DB authorization access.  But we're not initalizing anything, so we can literally just provide the files and the python app reads them.  I emphasize the POSTGRES_USER_FILE and POSTGRES_PASSWORD_FILE are special env vars the postgres image supports.
     - I learned this information from reading the [postgres image documentation](https://github.com/docker-library/docs/blob/master/postgres/README.md), you should do that for your used based images.
+
+## Basic compose commands
+- Hopefully you know the basic compose from the guide I linked, but we can run two different files, the dev or the prod version.  Now, prod won't work because you don't have access to my private dockerhub account token.  However, dev will, if you set the secrets properly (covered in detail in the [Run page](link) and here).
+- Running prod would be `docker-compose -f docker-compose-production.yml up -d`, that will daemonize compose and start up the containers.
+- For dev, the default name is used, so we can just do `docker-compose up -d`.
 ## The end
 - That pretty much covers compose, you should have an idea of how the dockerization process works with this app now.  You can either look into github actions for automatic pushing and building, or the step by step [how to run this program](link) guide.
